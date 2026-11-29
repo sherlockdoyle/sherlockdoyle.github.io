@@ -21,6 +21,16 @@ export type Project = Omit<RawProject, 'summary' | 'description' | 'date'> & {
 
 const projects: RawProject[] = [
   {
+    name: 'struct.ts',
+    summary: 'A typed, schema-driven binary serialization library for TypeScript.',
+    description:
+      'struct.ts is a small but fast serialization library that turns TypeScript schemas into binary layouts. It provides typed pack and unpack operations, inferred input and output types, and support for primitives, strings, arrays, maps, enums, bitfields, unions, and recursive structures. You can describe a layout as a simple object or in exact field order for protocol-compatible output, while cursor-based APIs let lower-level code compose or update the bytes directly. It runs on Node.js and in the browser and also includes a clean set of reusable schema instances for everyday use.',
+    ghUrl: 'https://github.com/sherlockdoyle/struct.ts',
+    url: 'https://www.npmjs.com/package/@sherlockdoyle/struct.ts',
+    date: '2026-11-20T22:10:13Z',
+    tags: ['serialization', 'binary', 'typescript', 'schema', 'data-layout', 'buffer', 'library', 'developer-tools'],
+  },
+  {
     name: 'W(log)',
     summary: 'A personal blog about math, physics, and computer science - written Without Loss Of Generality.',
     description:
