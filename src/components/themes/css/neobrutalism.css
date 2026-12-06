@@ -1,0 +1,350 @@
+:root {
+  --accent: #ffdb58;
+  --accent-2: #ff90e8;
+  --accent-3: #88efc0;
+
+  --b: 2px solid #000;
+  --b-lg: 3px solid #000;
+  --sh: 3px 3px 0 #000;
+  --sh-lg: 5px 5px 0 #000;
+}
+::selection {
+  background-color: var(--accent);
+}
+* {
+  border-radius: 0;
+}
+
+html {
+  scroll-padding-top: 4rem;
+}
+body,
+dialog {
+  background-color: #fffdf5;
+  color: #000;
+}
+
+h1,
+h2 {
+  font-weight: 900;
+}
+h3 {
+  font-weight: 800;
+}
+#header > h1,
+main > section > header > h2 {
+  letter-spacing: -0.03em;
+}
+
+.btn,
+#theme,
+#theme-dialog > header > button,
+#theme-dialog > fieldset > label,
+#resume,
+project-card > article > header > button {
+  box-shadow: var(--sh);
+  border: var(--b);
+  background-color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+:is(
+  .btn,
+  #theme,
+  #theme-dialog > header > button,
+  #theme-dialog > fieldset > label,
+  #resume,
+  project-card > article > header > button,
+  #article-list > li,
+  #quotes > .content > :is(ul, ol) > li > a,
+  #connect > ul > li > a
+):hover,
+#theme-dialog > fieldset > label:has(input:checked),
+project-card:not([aria-expanded='true']):hover > article {
+  translate: -2px -2px;
+  box-shadow: var(--sh-lg);
+}
+:is(
+  .btn,
+  #theme,
+  #theme-dialog > header > button,
+  #theme-dialog > fieldset > label,
+  #resume,
+  project-card > article > header > button,
+  #connect > ul > li > a
+):active {
+  translate: 3px 3px;
+  box-shadow: none;
+}
+
+#header {
+  backdrop-filter: none;
+  border-bottom: var(--b-lg);
+  background-color: #fff;
+  pointer-events: initial;
+
+  & > nav > ul > .nav-link {
+    & > a {
+      border: 2px solid transparent;
+      padding: 0.25rem 0.5rem;
+      font-weight: 700;
+      text-decoration: none;
+
+      &:hover {
+        box-shadow: var(--sh);
+        border-color: #000;
+        background-color: var(--accent-3);
+      }
+      &:active {
+        box-shadow: none;
+      }
+    }
+
+    &:has(a:active) {
+      translate: 3px 3px;
+    }
+  }
+}
+
+#theme,
+#theme-dialog > header > button {
+  padding: 0.25rem 0.7rem;
+}
+#theme-dialog {
+  margin-top: 0;
+  border-left: var(--b-lg);
+  padding-top: 1.25rem;
+  height: 100%;
+
+  &::backdrop {
+    background-color: #0007;
+  }
+
+  & > header {
+    border-bottom: var(--b);
+    padding-bottom: 0.75rem;
+
+    & > h2 {
+      font-weight: 700;
+    }
+
+    & > button {
+      background-color: var(--accent-2);
+    }
+  }
+
+  & > fieldset {
+    gap: 0.5rem;
+
+    & > label {
+      background-color: var(--bg);
+      padding-inline: 0.9rem;
+
+      &:hover {
+        background-color: var(--accent-3);
+      }
+
+      &:has(input:checked) {
+        background-color: var(--accent);
+        font-weight: 800;
+      }
+      &:has(input:focus-visible) {
+        outline: 2px solid var(--accent-2);
+        outline-offset: 2px;
+      }
+    }
+  }
+}
+
+#about {
+  margin-top: 2rem;
+
+  & > header > img {
+    box-shadow: var(--sh-lg);
+    border: var(--b-lg);
+  }
+}
+
+#me,
+#resume {
+  padding: 0.125rem 0.5rem;
+}
+#me {
+  box-shadow: var(--sh);
+  border: var(--b);
+  background-color: var(--accent);
+  font-weight: 800;
+}
+#resume {
+  background-color: var(--accent-3);
+}
+
+#stats > dl > div,
+#skills > .grid > .category,
+#experience > ol > li > article,
+project-card > article,
+#article-list > li,
+#quotes > .content > :is(ul, ol) > li > a,
+#connect > ul > li > a {
+  box-shadow: var(--sh);
+  border: var(--b);
+  background-color: #fff;
+}
+#stats > dl > div,
+#skills > .grid > .category,
+#experience > ol > li > article {
+  padding: 1.25rem;
+}
+#stats > dl > div > dt,
+project-card > article > header > time,
+#article-list > li > a > time {
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+#stats > dl {
+  gap: 1rem;
+
+  & > div > dd > data {
+    font-weight: 900;
+  }
+}
+
+#skills > .grid {
+  gap: 1.25rem;
+
+  & > .category {
+    & > h3 {
+      border-bottom: var(--b);
+      padding-bottom: 0.5rem;
+    }
+
+    & > ul {
+      gap: 0.5rem;
+
+      & > li {
+        position: relative;
+        padding-left: 1rem;
+
+        &::before {
+          position: absolute;
+          top: 0.5em;
+          left: 0;
+          background-color: #000;
+          width: 0.45rem;
+          height: 0.45rem;
+          content: '';
+        }
+      }
+    }
+  }
+}
+
+#experience > ol {
+  border-left: var(--b-lg);
+
+  & > li {
+    padding-left: 2rem;
+
+    &::before {
+      top: 1.9rem;
+      left: calc(-0.5rem - 1.5px);
+      border: var(--b);
+      background-color: #fff;
+      width: 1rem;
+      height: 1rem;
+    }
+
+    &:first-child::before {
+      box-shadow: var(--sh);
+      background-color: var(--accent);
+    }
+
+    & > article > header > p {
+      font-weight: 600;
+    }
+  }
+}
+
+project-card {
+  & > article {
+    &.featured {
+      background-color: var(--accent);
+    }
+    &.featureless {
+      opacity: 0.85;
+      box-shadow: none;
+    }
+
+    & > header > button {
+      background-color: var(--accent-2);
+    }
+
+    & > footer {
+      & > .links > a {
+        font-weight: 700;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
+      }
+
+      & > .tags > span {
+        border: 1.5px solid #000;
+        background-color: #fff;
+        font-weight: 700;
+        font-size: 0.75rem;
+        letter-spacing: 0.03em;
+      }
+    }
+  }
+
+  &:not([aria-expanded='true']):hover > article.featureless {
+    box-shadow: var(--sh);
+  }
+}
+
+#article-list {
+  gap: 1rem;
+
+  & > li {
+    &:hover {
+      background-color: var(--accent-3);
+    }
+
+    & > a {
+      margin: 0;
+      padding: 1.25rem 1.5rem;
+    }
+  }
+}
+
+#quotes {
+  box-shadow: var(--sh-lg);
+  border: var(--b);
+  background-color: var(--accent-2);
+
+  & > header > .eyebrow {
+    font-weight: 900;
+    letter-spacing: 0.12em;
+  }
+
+  & > .content > :is(ul, ol) > li > a:hover {
+    background-color: var(--accent);
+  }
+}
+
+#connect > ul > li > a {
+  &:hover {
+    background-color: var(--accent);
+  }
+
+  & > h3 {
+    font-weight: 700;
+  }
+}
+
+#footer {
+  border-top: var(--b);
+}
